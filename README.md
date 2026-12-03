@@ -29,13 +29,24 @@ Prefer pull requests to [derekross/omamobile](https://github.com/derekross/omamo
 
 A poplar contribution should start as `BOOT_METHOD=ram-only`, with no flash path and UFS left disabled.
 
+## Working forks
+
+Planning stays in this repository. Code starts on branch `sony-poplar-bringup` of
+[PedroPepeu/omamobile](https://github.com/PedroPepeu/omamobile) and
+[PedroPepeu/linux-omamobile](https://github.com/PedroPepeu/linux-omamobile).
+Do not open an upstream PR until something has run on the phone.
+
 ## Docs and board
 
+- [AGENTS.md](AGENTS.md) — agent rules (upstream AGENTS.md and CONTRIBUTING.md are law)
 - [docs/sprints.md](docs/sprints.md) — sprints, tickets, icebox, and GitHub setup
+- [docs/home-checklist.md](docs/home-checklist.md) — Sprint 0 laptop commands (Arch / Omarchy)
+- [docs/status/](docs/status/) — weekly status notes
+- [docs/upstream-issue-draft.md](docs/upstream-issue-draft.md) — draft for Pepeu to post on Omamobile
 - [docs/device.md](docs/device.md) — compatibility research and sources
 - [docs/rollback.md](docs/rollback.md) — how (and how not) to get back to stock
 - [docs/plan.md](docs/plan.md) — high-level plan and chosen route
-- Issues and the **phone-omarchy** project board track the tickets
+- Issues and the **phone-omarchy** project board: [Project 13](https://github.com/users/PedroPepeu/projects/13)
 
 ## License
 

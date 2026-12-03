@@ -23,12 +23,18 @@ Sprints are **two weeks**, scoped for work done alongside other projects. Dates 
 
 | Repo | Role |
 | --- | --- |
-| [PedroPepeu/phone-omarchy](https://github.com/PedroPepeu/phone-omarchy) | **Board of record.** Issues = tickets below, milestones = sprints, GitHub Project board. Public. Holds notes and runbooks; no Sony firmware, no TA dumps, no IMEI, no calibration. |
-| [derekross/omamobile](https://github.com/derekross/omamobile) | Upstream userspace, `device/<codename>/`, packages, `tools/install-phone`, docs. Open a "working on sony-poplar" issue here when bring-up starts so work does not overlap ([docs/DEVICES.md](https://github.com/derekross/omamobile/blob/main/docs/DEVICES.md), [CONTRIBUTING.md](https://github.com/derekross/omamobile/blob/main/CONTRIBUTING.md) §5). PRs go here, not to a long-lived fork. |
-| [derekross/linux-omamobile](https://github.com/derekross/linux-omamobile) | Upstream kernel (`omamobile` branch). Device-tree and driver commits, one logical change per commit ([CONTRIBUTING.md](https://github.com/derekross/omamobile/blob/main/CONTRIBUTING.md) §6.2). |
+| [PedroPepeu/phone-omarchy](https://github.com/PedroPepeu/phone-omarchy) | **Planning / board of record.** Issues = tickets below, milestones = sprints, [Project 13](https://github.com/users/PedroPepeu/projects/13). Public. Holds notes, checklists, drafts, and weekly status; no Sony firmware, no TA dumps, no IMEI, no calibration. [AGENTS.md](../AGENTS.md) is the agent-rules file. |
+| [PedroPepeu/omamobile](https://github.com/PedroPepeu/omamobile) branch [`sony-poplar-bringup`](https://github.com/PedroPepeu/omamobile/tree/sony-poplar-bringup) | **Working userspace fork** of derekross/omamobile. `device/poplar/` and related code land here first. Push only to this fork. |
+| [PedroPepeu/linux-omamobile](https://github.com/PedroPepeu/linux-omamobile) branch [`sony-poplar-bringup`](https://github.com/PedroPepeu/linux-omamobile/tree/sony-poplar-bringup) | **Working kernel fork** of derekross/linux-omamobile. Device-tree and driver commits land here first. |
+| [derekross/omamobile](https://github.com/derekross/omamobile) | Upstream userspace. Open a "working on sony-poplar" issue here when bring-up starts so work does not overlap ([docs/DEVICES.md](https://github.com/derekross/omamobile/blob/main/docs/DEVICES.md), [CONTRIBUTING.md](https://github.com/derekross/omamobile/blob/main/CONTRIBUTING.md) §5). The owner posts that issue themselves from [docs/upstream-issue-draft.md](upstream-issue-draft.md). PRs go here only after something has run on the phone, not as a long-lived divergence. |
+| [derekross/linux-omamobile](https://github.com/derekross/linux-omamobile) | Upstream kernel (`omamobile` branch). One logical change per commit ([CONTRIBUTING.md](https://github.com/derekross/omamobile/blob/main/CONTRIBUTING.md) §6.2). |
 | [derekross/omamobile-installer](https://github.com/derekross/omamobile-installer) | Upstream installer ("one core for the desktop app and the web flasher"). Objective B should extend this and [docs/INSTALL-EXPERIENCE-PLAN.md](https://github.com/derekross/omamobile/blob/main/docs/INSTALL-EXPERIENCE-PLAN.md), not start a third installer. |
 
-Link personal issues to upstream issues/PRs in the ticket body. The website still points at these Derek Ross repos; a later org rename is possible ([Omamobile rename note](https://omamobile.org/news/2026-11-23-a-new-name-omamobile/)).
+Link planning issues to the fork branch (and later to upstream issues/PRs) in the ticket body. Project 13 has a **Work tree** field (`Planning` / `Fork` / `Upstream`; GitHub reserves the name Repo) for that split. The website still points at the Derek Ross repos; a later org rename is possible ([Omamobile rename note](https://omamobile.org/news/2026-11-23-a-new-name-omamobile/)).
+
+Do not open upstream issues or pull requests unless the owner explicitly asks. Weekly status notes live in [docs/status/](status/TEMPLATE.md); a recurring STA ticket tracks them.
+
+Laptop commands for Sprint 0's first tickets are in [docs/home-checklist.md](home-checklist.md).
 
 ### Labels (on the PedroPepeu repo)
 
@@ -47,7 +53,7 @@ Mark every ticket that unlocks, factory-resets, or writes phone storage as **des
 - One **milestone per sprint** (`Sprint 0 — Prep and unlock`, `Sprint 1 — First RAM boot`, …).
 - GitHub Project (board) columns: **Backlog** → **Ready** → **In progress** → **Blocked** → **Review** → **Done**.
 - Only the current sprint's tickets sit in Ready / In progress. Everything else stays in Backlog, already assigned to a later milestone.
-- Definition of done for a bring-up ticket: the acceptance criteria ran on this G8341, the result is in `device/poplar/NOTES.md` (or the local equivalent) with date, kernel version, and [V]/[I] as Omamobile asks ([CONTRIBUTING.md](https://github.com/derekross/omamobile/blob/main/CONTRIBUTING.md) §1, §5.5).
+- Definition of done for a bring-up ticket: the acceptance criteria ran on this G8341, the result is in `device/poplar/NOTES.md` on the omamobile fork (draft already started) with date, kernel version, and [V]/[I] as Omamobile asks ([CONTRIBUTING.md](https://github.com/derekross/omamobile/blob/main/CONTRIBUTING.md) §1, §5.5).
 
 ### Ticket IDs
 
@@ -108,6 +114,11 @@ Sprint **windows match the GitHub milestones**: Sprint 0 starts **2026-12-07**, 
 
 Do not move tickets between sprints without approval. If a sprint is over capacity, pull unfinished work forward or cut scope rather than stuffing more in.
 
+### Recurring: weekly status (STA)
+
+Each Thursday (America/Recife), write a note from [docs/status/TEMPLATE.md](status/TEMPLATE.md) into `docs/status/YYYY-MM-DD.md`, commit it on this repo, and comment on the standing **STA-01** issue with the link. The first note is [docs/status/2026-12-03.md](status/2026-12-03.md). Estimate about **0.25 day per week**; do not multiply that into the 55.5-day sprint-0–11 point total. Keep STA-01 open as the recurring ticket (no extra milestone required).
+
+
 ---
 
 ## Sprint 0 — Prep, unlock, and upstream map
@@ -124,7 +135,7 @@ Do not move tickets between sprints without approval. If a sprint is over capaci
 - **Depends on:** none
 - **Destructive:** no
 - **Estimate:** 0.5 days (range 0.5–1). Board dates: 2026-12-07 → 2026-12-08
-- **Description:** On the Omarchy PC, install `adb`, `fastboot` (android-tools), a cable that actually enumerates the XZ1, and kernel-build dependencies (and optionally Docker, which Omamobile uses). Confirm the phone is visible in Android (`adb devices`) and, after a button test with the phone still locked, that fastboot is reachable (`fastboot devices`) without unlocking.
+- **Description:** On the Omarchy PC, follow [docs/home-checklist.md](home-checklist.md): install `adb`, `fastboot` (`extra/android-tools`), a cable that actually enumerates the XZ1, udev rules only if permissions fail, and kernel-build dependencies (and optionally Docker, which Omamobile uses). Confirm the phone is visible in Android (`adb devices`) and, after a button test with the phone still locked, that fastboot is reachable (`fastboot devices`) without unlocking. The owner types phone-facing commands; the agent does not.
 - **Acceptance:** From the PC, `adb devices` shows the G8341 while Android is up. Entering fastboot with Vol+ / Power (blue LED, per the pmOS wiki) and `fastboot getvar product` (or `getvar all` redacted) returns, then the phone reboots to Android. A short tools checklist is written in the notes.
 ### POP-02 — Back up personal data off the phone
 
@@ -189,21 +200,32 @@ Do not move tickets between sprints without approval. If a sprint is over capaci
 - **Estimate:** 2 days (range 1–4). Board dates: 2026-12-21 → 2026-12-28. First MSM8998/poplar kernel build; defconfig or DTB surprises can stretch this. Confirm UFS stays disabled.
 - **Description:** Choose a base (likely [msm8998-mainline/linux](https://github.com/msm8998-mainline/linux) and/or `linux-omamobile`, plus upstream `msm8998-sony-xperia-yoshino-poplar.dts`). Build `Image` and the poplar DTB. Decompile or otherwise **verify `&ufshc` / `&ufsphy` are disabled** in the DTB that will be booted. Discover the boot-image header the XZ1 bootloader accepts (possibly v0, like enchilada — confirm, do not assume).
 - **Acceptance:** Reproducible build commands are in the notes. The built DTB is checked: UFS nodes disabled. Output artifacts are hashed. No image is flashed.
-### POP-07 — Pack a ram-only boot image and `fastboot boot`
+### POP-07a — Pack a ram-only boot image (UFS-disabled check)
 
 - **Labels:** `device-support`, `risk`
-- **Depends on:** POP-05, POP-06
-- **Destructive:** no if only `fastboot boot` is used (RAM). **Do not `fastboot flash`.**
-- **Estimate:** 2 days (range 1–5). Board dates: 2026-12-28 → 2027-01-02. First RAM boot can blow this sprint if the bootloader rejects the image or there is no early console.
-- **Description:** Pack kernel + DTB + a tiny initramfs (even a shell or panic-to-fastboot). `fastboot boot` it. On failure, power-cycle back to Android. Record the exact command, the bootloader's response, and what the screen/LED did.
-- **Acceptance:** At least one attempt is logged. Either: (a) the kernel clearly starts (banner, console, or equivalent), or (b) a failure is recorded with enough detail to change the image. The phone boots stock Android again after a power cycle. `fastboot flash` was not used. UFS was not enabled.
+- **Depends on:** POP-06
+- **Repo:** Fork — [PedroPepeu/omamobile](https://github.com/PedroPepeu/omamobile) `sony-poplar-bringup` (and the linux fork if the image is packed there)
+- **Destructive:** no (laptop only). **Do not `fastboot flash` or even `fastboot boot` in this ticket.**
+- **Estimate:** 0.5 days (range 0.5–1.5). Board dates: 2026-12-28 → 2026-12-29
+- **Description:** Pack kernel + the already-checked poplar DTB + a tiny initramfs (even a shell or panic-to-fastboot) as a `fastboot boot` image. Decompile the **exact** DTB that went into the image and record that `&ufshc` / `&ufsphy` (or equivalent) stay disabled, with the DTB and `boot.img` SHA-256 (artifacts stay off git). Follow `device/poplar/BRINGUP-M1.md` on the fork.
+- **Acceptance:** A packed image exists off git, with hashes and a written UFS-disabled check of the DTB that was packed. No phone command was run.
+
+### POP-07b — First `fastboot boot` attempt and log
+
+- **Labels:** `device-support`, `risk`
+- **Depends on:** POP-05, POP-07a
+- **Repo:** Fork — notes go in `device/poplar/NOTES.md` on `sony-poplar-bringup`
+- **Destructive:** no if only `fastboot boot` is used (RAM). **Do not `fastboot flash`.** Human checkpoint: the owner types the command.
+- **Estimate:** 1.5 days (range 0.5–4). Board dates: 2026-12-29 → 2027-01-02. First RAM boot can still blow this sprint if the bootloader rejects the image or there is no early console. Combined with POP-07a this keeps the original 2-day point estimate (range 1–5).
+- **Description:** After the recovery-path gate in `BRINGUP-M1.md`, `fastboot boot` the packed image. On failure, power-cycle back to Android. Record the exact command, the bootloader's response, and what the screen/LED did.
+- **Acceptance:** At least one attempt is logged in the fork NOTES. Either: (a) the kernel clearly starts (banner, console, or equivalent), or (b) a failure is recorded with enough detail to change the image. The phone boots stock Android again after a power cycle. `fastboot flash` was not used. UFS was not enabled.
 ### POP-08 — Open an upstream “working on sony-poplar” issue
 
 - **Labels:** `upstream`, `docs`
-- **Depends on:** UPS-01 (better after POP-07 has a first result, even a failure)
+- **Depends on:** UPS-01 (better after POP-07b has a first result, even a failure)
 - **Destructive:** no
 - **Estimate:** 0.5 days (range 0.5–1). Board dates: 2027-01-02 → 2027-01-03
-- **Description:** On `derekross/omamobile`, open an issue that you are bringing up `sony-poplar` (G8341), ram-only, USB-root, UFS never enabled, following CONTRIBUTING §3.1 / §5. Link later notes. Do not attach dumps, IMEI, or proprietary firmware.
+- **Description:** On `derekross/omamobile`, the **owner** posts the draft in [docs/upstream-issue-draft.md](upstream-issue-draft.md): bringing up `sony-poplar` (G8341), ram-only, USB-root, UFS never enabled, following CONTRIBUTING §3.1 / §5. An agent must not open that issue. Do not attach dumps, IMEI, or proprietary firmware.
 - **Acceptance:** The issue URL is recorded on POP-08. It states ram-only / no UFS / no slot B.
 
 ---
@@ -216,7 +238,7 @@ Do not move tickets between sprints without approval. If a sprint is over capaci
 ### POP-09 — Serial console or persistent boot logs
 
 - **Labels:** `device-support`, `docs`
-- **Depends on:** POP-07
+- **Depends on:** POP-07b
 - **Destructive:** no (`fastboot boot` only)
 - **Estimate:** 2 days (range 1–4). Board dates: 2027-01-04 → 2027-01-11. USB ACM / pstore on yoshino is often fiddly; a silent boot with no log will stretch this.
 - **Description:** Get a repeatable log: USB ACM gadget, pstore, or another method that does not need UFS. Save logs off the phone with identifiers redacted.
@@ -224,7 +246,7 @@ Do not move tickets between sprints without approval. If a sprint is over capaci
 ### POP-10 — USB gadget networking (host ↔ phone)
 
 - **Labels:** `device-support`
-- **Depends on:** POP-07
+- **Depends on:** POP-07b
 - **Destructive:** no
 - **Estimate:** 2 days (range 1–5). Board dates: 2027-01-08 → 2027-01-15. CDC NCM gadget bring-up can blow the sprint if the DT or gadget config never enumerates a usable NIC.
 - **Description:** Bring up a USB network gadget (prefer CDC NCM, as Omamobile does; their bring-up uses the phone at `172.16.42.1` — match if practical). The PC should ping the phone (or vice versa) while the kernel is in RAM.
@@ -232,11 +254,11 @@ Do not move tickets between sprints without approval. If a sprint is over capaci
 ### POP-11 — Start Omamobile-style poplar notes
 
 - **Labels:** `docs`, `upstream`
-- **Depends on:** POP-07
+- **Depends on:** POP-07b
 - **Destructive:** no
 - **Estimate:** 0.5 days (range 0.5–1). Board dates: 2027-01-14 → 2027-01-17
-- **Description:** Create local `device/poplar/NOTES.md` and `BRINGUP-M1.md` following CONTRIBUTING §5.5 (status line, evidence [V]/[I], risks, gated runbook). Include a stub `device.conf` with `CODENAME=poplar`, `BOOT_METHOD=ram-only`, empty or unset write allowlists, UFS disabled.
-- **Acceptance:** Those files exist in the tracking repo (no secrets). They can be copied into an upstream PR later.
+- **Description:** A draft `device/poplar/{device.conf,NOTES.md,BRINGUP-M1.md}` already exists on the omamobile fork (`sony-poplar-bringup`, 2026-12-03). This ticket is to fill it with evidence from the first RAM sessions (status line, [V]/[I], hashes, what failed), still following CONTRIBUTING §5.5. Do not invent a boot log.
+- **Acceptance:** The fork files are updated from the first light (or documented failures). No secrets. They can be the basis of an upstream PR later.
 
 ---
 ## Sprint 3 — Rootfs over USB
@@ -245,18 +267,29 @@ Do not move tickets between sprints without approval. If a sprint is over capaci
 
 **Goal:** The RAM kernel mounts a root filesystem from the PC over the USB link and presents a login. Prefer NFS first (dipper already did this in Omamobile). nbd is a fallback if NFS is impractical.
 
-### POP-12 — NFS root or nbd from the Omarchy PC
+### POP-12a — Host NFS/nbd export of a generic root
 
 - **Labels:** `device-support`
 - **Depends on:** POP-10, POP-09
+- **Repo:** Planning notes here; export scripts/config may land on the omamobile fork
+- **Destructive:** no (laptop / network only)
+- **Estimate:** 1 day (range 0.5–2). Board dates: 2027-01-18 → 2027-01-21
+- **Description:** On the Omarchy PC, serve a **generic aarch64 root** (BusyBox or plain Arch ARM), not full Omarchy, over NFS (preferred; dipper `OMAMOBILE_NFSROOT`) or nbd. Document the export, address plan, and how to start/stop it. No phone mount required yet.
+- **Acceptance:** From the PC, the export is running and a test client (even the PC, or a documented showmount/nbd check) can see the tree. Commands are in the notes. Nothing was written on the phone.
+
+### POP-12b — Phone mounts the network root and gets a shell
+
+- **Labels:** `device-support`
+- **Depends on:** POP-12a
+- **Repo:** Fork — `device/poplar/` notes and any initramfs/cmdline changes
 - **Destructive:** no
-- **Estimate:** 2.5 days (range 1.5–6). Board dates: 2027-01-18 → 2027-01-25. NFS/nbd root is high variance: initramfs, cmdline, and USB-link stability can blow this sprint even with dipper prior art.
-- **Description:** Serve a rootfs from the PC. Start with a **generic aarch64 root** (BusyBox or plain Arch ARM), not full Omarchy. Follow dipper prior art (`OMAMOBILE_NFSROOT`, `device/dipper/NOTES.md`) where it fits, but **do not enable UFS** even read-only if that means probing the controller. Document cable-yank behaviour if tested; otherwise mark it untested (dipper left link-loss untested).
-- **Acceptance:** After `fastboot boot`, the phone reaches a shell (local or SSH) whose `/` is the network root (proven with `findmnt` or equivalent). Power-cycle returns to Android. No partition on the phone was written.
+- **Estimate:** 1.5 days (range 1–4). Board dates: 2027-01-21 → 2027-01-25. Combined with POP-12a this keeps the original 2.5-day point estimate (range 1.5–6). Initramfs, cmdline, and USB-link stability can still blow the sprint.
+- **Description:** After `fastboot boot`, the RAM image mounts the export from POP-12a as `/`. **Do not enable UFS** even read-only if that means probing the controller. Document cable-yank behaviour if tested; otherwise mark it untested (dipper left link-loss untested).
+- **Acceptance:** The phone reaches a shell (local or SSH) whose `/` is the network root (proven with `findmnt` or equivalent). Power-cycle returns to Android. No partition on the phone was written.
 ### POP-13 — SSH into a minimal userspace
 
 - **Labels:** `device-support`
-- **Depends on:** POP-12
+- **Depends on:** POP-12b
 - **Destructive:** no
 - **Estimate:** 0.5 days (range 0.5–1.5). Board dates: 2027-01-25 → 2027-01-27
 - **Description:** SSH from the PC to the phone over the USB network, with a host key generated for this experiment (do not commit private keys).
@@ -277,18 +310,29 @@ Do not move tickets between sprints without approval. If a sprint is over capaci
 
 **Goal:** The 5.2" panel shows a console or framebuffer, and the Synaptics touch controller produces events. Still tethered, still no UFS.
 
-### POP-15 — Display (DRM / panel)
+### POP-15a — First visible output (simpledrm / console)
 
 - **Labels:** `device-support`
-- **Depends on:** POP-12
+- **Depends on:** POP-12b
+- **Repo:** Fork — kernel/DTB on linux-omamobile `sony-poplar-bringup`; notes on the omamobile fork
 - **Destructive:** no
-- **Estimate:** 3 days (range 1.5–8). Board dates: 2027-02-01 → 2027-02-10. Display/DRM/panel bring-up is one of the tickets most likely to blow a sprint if the panel or backlight does not come up.
-- **Description:** Get something visible: simpledrm/cont-splash or proper modesetting. Mainline yoshino DT is the starting point; do not assume maple's panel is identical. Evidence: photo or redacted capture plus kernel log.
-- **Acceptance:** A RAM boot shows a visible console or test pattern on the XZ1 panel. Notes record the driver, resolution, and what is still broken (backlight, modes, etc.).
+- **Estimate:** 1.5 days (range 0.5–4). Board dates: 2027-02-01 → 2027-02-05
+- **Description:** Get **anything** visible on the 5.2" panel: simpledrm, a continued splash, or a text console. Mainline yoshino DT is the starting point; do not assume maple's panel is identical. Evidence: photo or redacted capture plus kernel log.
+- **Acceptance:** A RAM boot shows a visible console or test pattern on the XZ1 panel. Notes record the driver (even if it is only simpledrm), resolution if known, and that this is not yet a complete KMS/backlight story.
+
+### POP-15b — Panel, modesetting, and backlight
+
+- **Labels:** `device-support`
+- **Depends on:** POP-15a
+- **Repo:** Fork
+- **Destructive:** no
+- **Estimate:** 1.5 days (range 1–5). Board dates: 2027-02-05 → 2027-02-10. Combined with POP-15a this keeps the original 3-day point estimate (range 1.5–8). Panel/backlight work can still blow the sprint.
+- **Description:** Move from "something is visible" to the actual panel driver / modesetting path and brightness control where the hardware supports it. Still RAM-only, still no UFS.
+- **Acceptance:** Notes record the DRM driver, a mode (1080x1920 or whatever actually programmed), and backlight state (working, stuck, or not attempted). Gaps are listed; no unverified "display is done" claim.
 ### POP-16 — Touch input
 
 - **Labels:** `device-support`
-- **Depends on:** POP-15 (or POP-13 if evtest can run headless, but display helps)
+- **Depends on:** POP-15a (or POP-13 if evtest can run headless, but display helps)
 - **Destructive:** no
 - **Estimate:** 1.5 days (range 0.5–4). Board dates: 2027-02-10 → 2027-02-14. Touch may need firmware or DT work; easier once a display exists, but it can still slip.
 - **Description:** Exercise the Synaptics RMI4 node already described in the mainline yoshino DTSI (`touchscreen@2c`). Record `evtest` (or equivalent) showing coordinates and press/release.
@@ -301,20 +345,31 @@ Do not move tickets between sprints without approval. If a sprint is over capaci
 
 **Goal:** Freedreno talks to the Adreno 540 and Hyprland runs on the panel. If the GPU never comes up, stop; do not fake a desktop on a broken GL stack.
 
-### POP-17 — Freedreno / Adreno 540
+### POP-17a — GPU firmware, clocks, and Freedreno probe
 
 - **Labels:** `device-support`, `risk`
-- **Depends on:** POP-15, POP-14
+- **Depends on:** POP-15b, POP-14
+- **Repo:** Fork
 - **Destructive:** no, if firmware is copied only into the **network** root. Never commit vendor firmware. Never enable UFS to “just grab a blob” from a new kernel probe — extract firmware from a **stock** backup or a still-bootable Android image already on the PC, using a mapping like Omamobile's `tools/extract-vendor-firmware`.
-- **Estimate:** 3.5 days (range 2–10). Board dates: 2027-02-15 → 2027-02-24. Freedreno/Adreno 540 bring-up is the highest-risk ticket; GPU/firmware/clock issues can consume multiple sprints. Stop rather than fake a desktop on a broken GL stack.
-- **Description:** Load Adreno 540 firmware, confirm the DRM/GPU render node, run a simple GL/EGL or `kgsl`/`freedreno` smoke test (glx/eglinfo, vkcube, or equivalent that actually uses the GPU).
-- **Acceptance:** Notes show the render node, a successful GPU client (not only simpledrm), and the firmware filenames used (not the blobs). If it fails, the log and a stop decision are recorded; POP-18 stays blocked.
+- **Estimate:** 2 days (range 1–6). Board dates: 2027-02-15 → 2027-02-20
+- **Description:** Load Adreno 540 firmware, get clocks and the GPU device to probe, and confirm a DRM/render node exists. Stop at a probed GPU; do not require a compositor yet.
+- **Acceptance:** Notes show the firmware filenames used (not the blobs), a kernel probe or render-node path, and remaining gaps. If it fails, the log and a stop decision are recorded; POP-17b and POP-18 stay blocked.
+
+### POP-17b — Mesa / Freedreno GL usable for a compositor
+
+- **Labels:** `device-support`, `risk`
+- **Depends on:** POP-17a
+- **Repo:** Fork
+- **Destructive:** no, with the same firmware rules as POP-17a.
+- **Estimate:** 1.5 days (range 0.5–5). Board dates: 2027-02-20 → 2027-02-24. Combined with POP-17a this keeps the original 3.5-day point estimate (range 2–10). This remains the highest-risk pair in the plan; GPU/GL issues can consume multiple sprints. Stop rather than fake a desktop on a broken GL stack.
+- **Description:** Run a simple GL/EGL or Freedreno smoke test (`eglinfo`, `vkcube`, or equivalent that actually uses the GPU — not only simpledrm).
+- **Acceptance:** Notes show a successful GPU client on the render node. If it fails, the log and a stop decision are recorded; POP-18 stays blocked.
 ### POP-18 — Hyprland on the phone display
 
 - **Labels:** `device-support`
-- **Depends on:** POP-17, POP-16
+- **Depends on:** POP-17b, POP-16
 - **Destructive:** no
-- **Estimate:** 1.5 days (range 0.5–3). Board dates: 2027-02-24 → 2027-02-28. Short if the GPU is actually working; blocked entirely if POP-17 misses.
+- **Estimate:** 1.5 days (range 0.5–3). Board dates: 2027-02-24 → 2027-02-28. Short if the GPU is actually working; blocked entirely if POP-17b misses.
 - **Description:** Start a Hyprland session on the panel with touch. It can be ugly. It must use the working GPU/DRM path.
 - **Acceptance:** Hyprland is visible on the XZ1 screen, a cursor or touch can move or focus a client (terminal or similar), and `Hyprland` is running on the expected DRM device. A short redacted photo or description is in the notes.
 
@@ -329,7 +384,7 @@ Do not move tickets between sprints without approval. If a sprint is over capaci
 
 - **Labels:** `device-support`, `risk`
 - **Depends on:** POP-14
-- **Destructive:** no, with the same firmware rules as POP-17. The phone can stay USB-tethered as well.
+- **Destructive:** no, with the same firmware rules as POP-17a. The phone can stay USB-tethered as well.
 - **Estimate:** 2.5 days (range 1–6). Board dates: 2027-03-01 → 2027-03-08. WCN3990 firmware and WLAN bring-up is uncertain; not a brick risk, but it can slip the sprint.
 - **Description:** Bring up the mainline Bluetooth/Wi-Fi side already sketched in the yoshino DT (`qcom,wcn3990-bt` is present; Wi-Fi still needs a proven path). Associate with a test SSID if the driver works. Redact the SSID/MAC in published notes.
 - **Acceptance:** Either `iw`/`IWD`/`NetworkManager` shows a scan or an association on the phone, with the driver and firmware names recorded, or a documented failure with logs. Blobs are not in git.
@@ -368,7 +423,7 @@ Do not move tickets between sprints without approval. If a sprint is over capaci
 ### POP-23 — Upstream kernel patches (if any)
 
 - **Labels:** `upstream`, `device-support`
-- **Depends on:** POP-07 and whatever kernel work actually landed
+- **Depends on:** POP-07b and whatever kernel work actually landed
 - **Destructive:** no
 - **Estimate:** 1.5 days (range 0.5–4). Board dates: 2027-03-22 → 2027-03-28. Unknown patch volume; a large kernel series will overflow this sprint.
 - **Description:** If poplar needed kernel or DTS changes beyond mainline, send them to `linux-omamobile` (and aim at upstream Linux) as one-commit-per-change series. If mainline was enough, close this with a note that no extra patches were required.
@@ -482,20 +537,20 @@ Capacity assumed: **5 focused days / sprint**. Totals use point estimates. Icebo
 | Sprint | Window | Tickets | Point total | vs 5-day capacity | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | 0 | 2026-12-07 – 2026-12-20 | POP-01–05, UPS-01, INS-01 | 5.5 | Slightly over (+0.5) | Firmware hunt (POP-03) can slip unlock. If it does, finish INS-01 in Sprint 1 rather than rushing POP-05. |
-| 1 | 2026-12-21 – 2027-01-03 | POP-06–08 | 4.5 | Fits; high variance | POP-07 (first RAM boot) can blow this sprint (range up to 5 days on that ticket alone). Holiday week. |
+| 1 | 2026-12-21 – 2027-01-03 | POP-06, 07a, 07b, 08 | 4.5 | Fits; high variance | Split of former POP-07: packing (07a) vs first `fastboot boot` (07b). 07b can still blow this sprint (range up to 4 days, original pair range 1–5). Holiday week. |
 | 2 | 2027-01-04 – 2027-01-17 | POP-09–11 | 4.5 | Fits; high variance | Console and USB gadget (POP-09/10) can each stretch. |
-| 3 | 2027-01-18 – 2027-01-31 | POP-12–14 | 4.5 | Fits; high variance | NFS/nbd root (POP-12) is the risk; POP-13/14 collapse if it misses. |
-| 4 | 2027-02-01 – 2027-02-14 | POP-15–16 | 4.5 | Tight; very high risk | Display (POP-15, range 1.5–8) can blow the sprint. Do not pull extra work in. |
-| 5 | 2027-02-15 – 2027-02-28 | POP-17–18 | 5.0 | At capacity; very high risk | GPU (POP-17, range 2–10) is the riskiest ticket in the plan. Hyprland waits on it. |
+| 3 | 2027-01-18 – 2027-01-31 | POP-12a, 12b, 13, 14 | 4.5 | Fits; high variance | Split of former POP-12: host export (12a) vs phone mount (12b). 12b is the risk; POP-13/14 collapse if it misses. |
+| 4 | 2027-02-01 – 2027-02-14 | POP-15a, 15b, 16 | 4.5 | Tight; very high risk | Split of former POP-15: first visible output (15a) vs panel/modes/backlight (15b). Combined range still 1.5–8. Do not pull extra work in. |
+| 5 | 2027-02-15 – 2027-02-28 | POP-17a, 17b, 18 | 5.0 | At capacity; very high risk | Split of former POP-17: probe/firmware (17a) vs Mesa/GL (17b). Combined range still 2–10, still the riskiest pair. Hyprland waits on 17b. |
 | 6 | 2027-03-01 – 2027-03-14 | POP-19–20 | 4.0 | Fits | Wi-Fi (POP-19) has a wide range (1–6). |
 | 7 | 2027-03-15 – 2027-03-28 | POP-21–23 | 5.0 | At capacity | If kernel patches (POP-23) are large, let the PR slip rather than compressing the runbook. |
 | 8 | 2027-03-29 – 2027-04-11 | INS-02–03 | 4.0 | Fits | |
 | 9 | 2027-04-12 – 2027-04-25 | INS-04–06 | 5.5 | Slightly over (+0.5) | INS-05 and INS-06 can run in parallel after INS-04. Prefer a thin reuse of Omamobile's slot-B path for INS-06, or start INS-04 at the end of Sprint 8 if the schema is ready. |
 | 10 | 2027-04-26 – 2027-05-09 | INS-07 | 5.0 | At capacity; high overflow risk | One GUI ticket at 5 days (range 3–10). Treat it as a thin first slice; finish polish in Sprint 11 if needed. |
 | 11 | 2027-05-10 – 2027-05-23 | INS-08–09 | 3.5 | Under (buffer) | Buffer for Sprint 10 overflow. Tests (INS-08) can start from Sprint 9 work even if the GUI is late. |
-| **0–11** | | **#1–#33** | **55.5** | **60 days total capacity** | Overall close to capacity, but uneven and risk-heavy in Sprints 4–5 and 10. |
+| **0–11** | | **planned tickets (splits of #1–#33)** | **55.5** | **60 days total capacity** | Point total unchanged after splitting POP-07, POP-12, POP-15, and POP-17 into smaller units. Weekly status (STA) is ~0.25 day/week of docs overhead and is **not** multiplied into this 55.5. Overall close to capacity, but uneven and risk-heavy in Sprints 4–5 and 10. |
 
-Icebox rough totals (not scheduled): ICE-01 15 (8–30), ICE-02 8 (4–20), ICE-03 5 (2–12), ICE-04 5 (2–15), ICE-05 2 (1–5), ICE-06 3 (1–8), ICE-07 5 (2–15), ICE-08 8 (4–16), ICE-09 unknown / left empty, ICE-10 5 (2–10), ICE-11 1 (0.5–2), ICE-12 1.5 (1–3), ICE-13 2 (1–4). Icebox point total excluding ICE-09: **65.5 days**, with very wide ranges.
+Icebox rough totals (not scheduled): ICE-01 15 (8–30), ICE-02 8 (4–20), ICE-03 5 (2–12), ICE-04 5 (2–15), ICE-05 2 (1–5), ICE-06 3 (1–8), ICE-07 5 (2–15), ICE-08 8 (4–16), ICE-09 unknown / left empty, ICE-10 5 (2–10), ICE-11 1 (0.5–2), ICE-12 1.5 (1–3), ICE-13 2 (1–4). Icebox point total excluding ICE-09: **60.5 days** (corrected 2026-12-03; the listed point estimates sum to 60.5, not 65.5), with very wide ranges.
 
 Suggested rebalancing (not applied — needs approval):
 
