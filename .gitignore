@@ -1,0 +1,63 @@
+# Firmware, Trim Area dumps, and boot/flash artifacts — never commit
+firmware/
+**/firmware/
+tadump/
+**/tadump/
+ta-dump/
+**/ta-dump/
+*.ta
+*.img
+*.ftf
+*.sin
+*.sin.uns
+*.elf
+*.mbn
+*.bin
+*.img.gz
+*.img.xz
+boot.img
+vendor_boot.img
+init_boot.img
+dtbo.img
+*.dtb
+*.dtbo
+# Packed boot / ramdisk leftovers
+*.cpio
+*.cpio.gz
+*.cpio.xz
+initramfs.img
+# Vendor / Qualcomm blobs sometimes extracted locally
+*.fw
+*.fw2
+*.b00
+*.b01
+*.b02
+*.b03
+*.b04
+*.mdt
+
+# Local secrets and machine-specific config
+.env
+.env.*
+*.pem
+*.key
+id_rsa
+id_rsa.pub
+*.imei
+imei.txt
+
+# Build output
+/out/
+/build/
+*.o
+*.ko
+*.mod
+*.mod.c
+/Image
+/Image.gz
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*~
